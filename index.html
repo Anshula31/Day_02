@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Propose Day Surprise 💍</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: radial-gradient(circle, #fff0f5, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1000px;
+    padding: 30px;
+}
+
+h1, h2, p {
+    color: #b30059;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 12px;
+}
+
+.yes { background-color: #ff4d88; color: white; }
+.no { background-color: #ccc; }
+.hidden { display: none; }
+
+#boxes {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 18px;
+}
+
+.box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+.box:hover { transform: scale(1.05); }
+
+.shower span {
+    position: fixed;
+    top: -50px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+<audio id="bgMusic" autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_7c6c65e4b3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="step1">
+    <h1>Are you ready for today’s surprise? 💖</h1>
+    <button class="yes" onclick="step2()">YES</button>
+    <button class="no" id="noBtn" onmouseover="moveButton()">Not Today</button>
+</div>
+
+<div class="container hidden" id="step2">
+    <h1>Are you sure about it? 😏</h1>
+    <button class="yes" onclick="vanishYes()">YES</button>
+</div>
+
+<div class="container hidden" id="step3">
+    <h1>Oops… there is no escape now! 😈</h1>
+    <h2>Dear Vishal, are you ready for today’s message?</h2>
+    <button class="yes" onclick="step4()">YES</button>
+</div>
+
+<div class="container hidden" id="step4">
+    <h1>It won’t be easy… 😌</h1>
+    <p>You’ll have to work hard to find your message 💌</p>
+    <button class="yes" onclick="step5()">Let’s Go</button>
+</div>
+
+<div class="container hidden" id="step5">
+    <h1>Find the Hidden Messages 💍</h1>
+    <p>Most boxes are empty… only a few hold my heart 💖</p>
+    <div id="boxes"></div>
+</div>
+
+<script>
+let found = 0;
+const messages = [
+"On this Propose Day, here’s my truth:",
+"Loving you isn’t just an emotion—it’s a feeling that lingers, a pull I can’t resist.",
+"You have this way of getting under my skin and straight into my heart.",
+"With you, I feel desired, understood, and deeply wanted.",
+"I don’t just choose you for love—I choose you for passion and closeness.",
+"So here I am—wanting you, choosing you, and hoping you’ll keep choosing me too 💫❤️"
+];
+
+function moveButton() {
+    let btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 80 + "%";
+    btn.style.top = Math.random() * 80 + "%";
+}
+
+function step2() {
+    step1.classList.add("hidden");
+    step2.classList.remove("hidden");
+}
+
+function vanishYes() {
+    document.querySelector("#step2 button").style.display = "none";
+    setTimeout(() => {
+        step2.classList.add("hidden");
+        step3.classList.remove("hidden");
+    }, 1200);
+}
+
+function step4() {
+    step3.classList.add("hidden");
+    step4.classList.remove("hidden");
+}
+
+function step5() {
+    step4.classList.add("hidden");
+    step5.classList.remove("hidden");
+    createBoxes();
+}
+
+function createBoxes() {
+    const boxArea = document.getElementById("boxes");
+    const totalBoxes = 48;
+    const messageIndexes = new Set();
+
+    while (messageIndexes.size < messages.length) {
+        messageIndexes.add(Math.floor(Math.random() * totalBoxes));
+    }
+
+    for (let i = 0; i < totalBoxes; i++) {
+        let box = document.createElement("div");
+        box.className = "box";
+        box.innerHTML = "💌";
+        box.onclick = function () {
+            if (messageIndexes.has(i)) {
+                box.innerHTML = messages[found];
+                found++;
+                messageIndexes.delete(i);
+                if (found === messages.length) endCelebration();
+            } else {
+                box.innerHTML = "🤍";
+            }
+            box.onclick = null;
+        };
+        boxArea.appendChild(box);
+    }
+}
+
+function endCelebration() {
+    for (let i = 0; i < 60; i++) {
+        let span = document.createElement("span");
+        span.innerHTML = ["🌹","💐","❤️","🎆"][Math.floor(Math.random()*4)];
+        span.style.left = Math.random()*100 + "vw";
+        span.style.fontSize = Math.random()*24 + 16 + "px";
+        span.style.animationDuration = Math.random()*3 + 3 + "s";
+        span.className = "shower";
+        document.body.appendChild(span);
+    }
+}
+</script>
+
+</body>
+</html>
